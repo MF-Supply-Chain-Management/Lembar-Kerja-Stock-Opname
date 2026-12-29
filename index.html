@@ -108,7 +108,8 @@ $('exp').onclick=async()=>{const w=XLSX.utils.book_new(),add=(s,a)=>XLSX.utils.b
  add('INPUT DATA',[['Nama Item','Qty Fisik','Keterangan'],...E.map(e=>[e.n,e.q,e.k])]);
  for(const[s,k]of[['AKURASI KATEGORI','c'],['AKURASI SUB KATEGORI','s']])add(s,[['Nama',...H],...group(A,k).map(g=>[g.name,...g.v])]);
  const alt=' Tekan "Salin laporan", lalu tempel di Excel atau Google Sheets.';
- if(!dl){$('em').textContent='Unduh file tidak tersedia di tampilan ini. Buka link di browser (Chrome atau Safari) sambil login ke akun Claude.'+alt;return}
+ if(!dl&&!window.claude){XLSX.writeFile(w,(title()+' '+D.date).replace(/[\\/:*?"<>|]+/g,'-')+'.xlsx');$('em').textContent='File diunduh. Cek folder Download.';return}
+ if(!dl){$('em').textContent='Unduh file tidak tersedia di tampilan ini. Gunakan file HTML aplikasi yang dibuka langsung di Chrome.'+alt;return}
  $('em').textContent='Menyiapkan file…';
  try{await dl.save({filename:(title()+' '+D.date).replace(/[\\/:*?"<>|]+/g,'-')+'.xlsx',data:new Blob([XLSX.write(w,{type:'array',bookType:'xlsx'})])});$('em').textContent='File diserahkan ke HP. Cek folder Download atau menu simpan yang muncul.'}
  catch(x){$('em').textContent=x?.code==='declined'?'Unduhan dibatalkan. Tekan lagi lalu setujui konfirmasinya.':'Unduhan gagal di perangkat ini ('+(x?.code||'error')+').'+alt}};
